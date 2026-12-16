@@ -1,0 +1,14 @@
+{
+  "name": "Table for Six",
+  "appid": "__UNI__7465348",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "vueVersion": "3",
+  "uniStatistics": { "enable": false },
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": { "es6": true, "minified": true, "postcss": true },
+    "usingComponents": true
+  },
+  "h5": { "router": { "mode": "hash", "base": "./" } }
+}

@@ -1,0 +1,16 @@
+{
+  "pages": [
+    { "path": "pages/index/index" },
+    { "path": "pages/detail/detail", "style": { "enableShareAppMessage": true } }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Table for Six",
+    // #ifdef H5
+    "rpxCalcMaxDeviceWidth": 440,
+    "rpxCalcBaseDeviceWidth": 440,
+    // #endif
+    "backgroundColor": "#fcf7ef"
+  }
+}
