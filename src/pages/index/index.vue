@@ -63,7 +63,7 @@ import TopBar from '../../components/TopBar.vue'
 import Discover from './Discover.vue'
 import Profile from './Profile.vue'
 import Actions from './Actions.vue'
-import { state, nav, copy } from '../../lib/store'
+import { state, nav, toast, copy, refresh, readMessage } from '../../lib/store'
 import { onShow } from '@dcloudio/uni-app'
 
 const tabs = [
@@ -73,6 +73,7 @@ const tabs = [
 const sheet = ref('')
 const orderToShow = ref(null)
 const active = computed(() => state.orders.filter(o => !o.cancelled))
+const unread = computed(() => state.messages.some(m => !m.read))
 function show(title, order) {
   orderToShow.value = order
   sheet.value = title
@@ -82,8 +83,14 @@ function switchTab(index) {
   nav.tab = index
   uni.pageScrollTo({ scrollTop: 0, duration: 0 })
 }
-onShow(() => { if (nav.tab === 1) switchTab(1) })
+onShow(() => { refresh(); if (nav.tab === 1) switchTab(1) })
 function viewOrder(order) { show('预约详情',order) }
+async function read(msg) {
+  const result = await readMessage(msg)
+  const order = state.orders.find(o => o.id === (result?.orderId || msg.orderId))
+  if (order) viewOrder(order)
+  else toast('该订单已不存在')
+}
 </script>
 
 <style scoped>

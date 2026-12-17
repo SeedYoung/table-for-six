@@ -6,7 +6,8 @@
   "vueVersion": "3",
   "uniStatistics": { "enable": false },
   "mp-weixin": {
-    "appid": "touristappid",
+    "appid": "wxbc02cf81b710014b",
+    "cloudfunctionRoot": "cloudfunctions/",
     "setting": { "es6": true, "minified": true, "postcss": true },
     "usingComponents": true
   },

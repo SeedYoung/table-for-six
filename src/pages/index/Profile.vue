@@ -6,7 +6,7 @@
         <view class="nickname">{{ state.nickname }}</view>
         <view class="tag">{{ state.bio || '#新用户' }}</view>
       </view>
-      <button class="verify center" @tap="emit('show','实名认证')">未实名认证<view class="arrow" /></button>
+      <button class="verify center" :class="{ done: state.verified }" @tap="emit('show','实名认证')">{{ state.verified ? '已实名认证' : '未实名认证' }}<view class="arrow" /></button>
       <button class="pull center" @tap="emit('show','个人主页')"><view class="arrow" />下拉进入个人主页</button>
       <view class="handle"></view>
     </view>
@@ -45,6 +45,7 @@ const menu = [
 .tag { font-size: 24rpx; margin-top: 11rpx; color: #68635e; }
 .verify { height: 46rpx; background: #6f6962; color: white; font-weight: 600; font-size: 22rpx; width: 168rpx; margin: 14rpx auto 0; border-radius: 25rpx; }
 .verify .arrow { width: 8rpx; height: 8rpx; margin-left: 5rpx; }
+.verify.done { background: var(--brand); }
 .pull { margin: 49rpx auto 0; color: #78736d; letter-spacing: 1rpx; font-size: 22rpx; }
 .pull .arrow { transform: rotate(45deg); margin: -5rpx 15rpx 0 0; color: #8d7f6d; }
 .handle { width: 64rpx; height: 8rpx; margin: 12rpx auto 0; background: #c2bcb5; border-radius: 6rpx; }

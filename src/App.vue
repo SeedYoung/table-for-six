@@ -1,5 +1,16 @@
 <script>
-export default {}
+import { refresh } from './lib/store'
+// #ifdef MP-WEIXIN
+import { useAdapter } from './lib/api.mjs'
+import { cloudAdapter, initCloud } from './lib/adapter.cloud.mjs'
+// 配置了云开发环境才切到服务端，否则继续用本机数据。
+if (initCloud()) useAdapter(cloudAdapter)
+// #endif
+export default {
+  onLaunch() {
+    refresh()
+  }
+}
 </script>
 
 <style>
