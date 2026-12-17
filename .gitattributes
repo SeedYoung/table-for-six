@@ -1,0 +1,11 @@
+# 统一换行：Windows 上提交、Linux 上检出时，CRLF/LF 混用会让同样的文件产生
+# 不同的字节流（tests/cloud-sync.test.mjs 就是因此挂掉的）。
+* text=auto eol=lf
+
+# 二进制文件不做换行转换。
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
