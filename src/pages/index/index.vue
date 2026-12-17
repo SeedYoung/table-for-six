@@ -5,7 +5,7 @@
         <image class="logo" src="/static/wordmark.png" />
         <button class="city center" @tap="show('选择城市')">{{ state.city }}<view class="triangle" /></button>
       </view>
-      <view v-else-if="nav.tab === 1" class="meet-title">赴约</view>
+      <view v-else-if="nav.tab === 1" class="meet-title">發現</view>
       <view v-else-if="nav.tab === 2" class="msg-title">消息</view>
       <button v-else class="user-id row" @tap="copy('143606')">ID 143606<image src="/static/copy.png" /></button>
     </TopBar>
@@ -67,13 +67,12 @@ import { state, nav, copy } from '../../lib/store'
 import { onShow } from '@dcloudio/uni-app'
 
 const tabs = [
-  { name: '发现', icon: 'symbol' }, { name: '赴约', icon: 'calendar' },
+  { name: '首页', icon: 'symbol' }, { name: '發現', icon: 'calendar' },
   { name: '消息', icon: 'chat' }, { name: '我的', icon: 'user' }
 ]
 const sheet = ref('')
 const orderToShow = ref(null)
 const active = computed(() => state.orders.filter(o => !o.cancelled))
-const unread = computed(() => state.messages.some(m => !m.read))
 function show(title, order) {
   orderToShow.value = order
   sheet.value = title
@@ -85,10 +84,6 @@ function switchTab(index) {
 }
 onShow(() => { if (nav.tab === 1) switchTab(1) })
 function viewOrder(order) { show('预约详情',order) }
-function read(msg) {
-  msg.read = true
-  viewOrder(state.orders.find(o => o.id === msg.orderId))
-}
 </script>
 
 <style scoped>

@@ -1,9 +1,5 @@
 <template>
   <view class="top" :style="layout">
-    <!-- #ifdef H5 -->
-    <view class="status between">
-      <text>{{ clock }}</text><image src="/static/status.png" class="signal" />
-    </view>
     <view class="capsule row">
       <button class="center" aria-label="更多" @tap="more"><view class="dot"></view></button>
       <button class="center" aria-label="返回发现" @tap="$emit('home')"><view class="ring center"><view /></view></button>
